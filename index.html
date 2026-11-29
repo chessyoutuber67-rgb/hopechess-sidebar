@@ -194,7 +194,22 @@ button:hover { background: #395b3d; }
     <div class="muted" id="memberCount">Loading members...</div>
     <div id="members"></div>
 </section>
+<section class="card">
+    <h2>🏆 HOPECHESS Player Rankings</h2>
 
+    <select id="ratingMode" onchange="renderRankings()">
+        <option value="chess_rapid">Rapid</option>
+        <option value="chess_blitz">Blitz</option>
+        <option value="chess_bullet">Bullet</option>
+        <option value="chess_daily">Daily</option>
+    </select>
+
+    <div id="rankingStatus" class="muted">
+        Loading player ratings...
+    </div>
+
+    <div id="rankings"></div>
+</section>
 <section class="card">
     <h2>🏆 Newest Members</h2>
     <div id="newest" class="muted">Loading...</div>
