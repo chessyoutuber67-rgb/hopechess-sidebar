@@ -343,8 +343,10 @@ async function loadDashboard() {
             a.username.localeCompare(b.username)
         );
 
-        renderMembers();
-        renderNewest();
+      renderMembers();
+renderNewest();
+
+await loadRankings();
 
         show("status", "● Connected to Chess.com API");
         show("updated",
@@ -421,7 +423,98 @@ function renderNewest() {
         </div>
     `).join("");
 }
+async function loadRankings() {
+    const container = document.getElementById("rankings");
 
+    show("rankingStatus", "Fetching player ratings...");
+    container.innerHTML = "";
+
+    playerStats = {};
+
+    // Fetch sequentially to avoid excessive API requests
+    for (const member of allMembers) {
+        const username = member.username;
+
+        try {
+            const response = await fetch(
+                `https://api.chess.com/pub/player/${encodeURIComponent(username)}/stats`
+            );
+
+            if (!response.ok) {
+                playerStats[username] = null;
+                continue;
+            }
+
+            playerStats[username] = await response.json();
+
+        } catch (error) {
+            console.error("Rating error:", username, error);
+            playerStats[username] = null;
+        }
+
+        // Small pause between requests
+        await new Promise(resolve => setTimeout(resolve, 300));
+    }
+
+    renderRankings();
+}
+
+function renderRankings() {
+    const mode = document.getElementById("ratingMode").value;
+    const container = document.getElementById("rankings");
+
+    const rankings = allMembers.map(member => {
+        const stats = playerStats[member.username];
+        const category = stats && stats[mode];
+
+        return {
+            username: member.username,
+            rating: category?.last?.rating ?? null,
+            best: category?.best?.rating ?? null,
+            wins: category?.record?.win ?? 0,
+            losses: category?.record?.loss ?? 0,
+            draws: category?.record?.draw ?? 0
+        };
+    });
+
+    rankings.sort((a, b) => {
+        if (a.rating === null) return 1;
+        if (b.rating === null) return -1;
+        return b.rating - a.rating;
+    });
+
+    const available = rankings.filter(p => p.rating !== null);
+
+    show(
+        "rankingStatus",
+        `${available.length} players with ${mode.replace("chess_", "")} ratings`
+    );
+
+    if (!rankings.length) {
+        container.textContent = "No players available.";
+        return;
+    }
+
+    container.innerHTML = rankings.map((player, index) => `
+        <div class="member">
+            <div>
+                <strong>${index + 1}.</strong>
+                <a href="https://www.chess.com/member/${encodeURIComponent(player.username)}"
+                   target="_blank">
+                    ${escapeHTML(player.username)}
+                </a>
+                <small style="display:block;color:#94a494;margin-top:5px">
+                    Best: ${player.best ?? "N/A"}
+                    · W ${player.wins} / L ${player.losses} / D ${player.draws}
+                </small>
+            </div>
+
+            <strong style="color:#e3d59e;font-size:18px">
+                ${player.rating ?? "N/A"}
+            </strong>
+        </div>
+    `).join("");
+}
 loadDashboard();
 </script>
 
