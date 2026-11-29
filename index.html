@@ -7,7 +7,9 @@
 <title>HOPECHESS | Club Dashboard</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -17,14 +19,14 @@ body {
 }
 
 .page {
-    max-width: 850px;
+    max-width: 1000px;
     margin: auto;
     padding: 16px;
 }
 
 header {
-    padding: 24px;
-    background: linear-gradient(135deg,#203c29,#111b14);
+    padding: 28px;
+    background: linear-gradient(135deg, #203c29, #111b14);
     border: 1px solid #456448;
     border-radius: 14px;
 }
@@ -36,9 +38,14 @@ header {
     font-weight: bold;
 }
 
-h1 { margin: 12px 0 5px; }
+h1 {
+    margin: 12px 0 5px;
+}
 
-.sub { color: #9cab9b; font-size: 13px; }
+.sub {
+    color: #9cab9b;
+    font-size: 13px;
+}
 
 .status {
     margin-top: 15px;
@@ -48,7 +55,7 @@ h1 { margin: 12px 0 5px; }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     margin: 15px 0;
 }
@@ -57,7 +64,7 @@ h1 { margin: 12px 0 5px; }
     background: #16221a;
     border: 1px solid #344b38;
     border-radius: 11px;
-    padding: 16px;
+    padding: 17px;
     margin-top: 12px;
 }
 
@@ -80,9 +87,16 @@ h2 {
     margin: 0 0 14px;
 }
 
+h3 {
+    font-size: 14px;
+    margin: 15px 0 8px;
+    color: #d8dfc9;
+}
+
 .muted {
     color: #94a494;
     font-size: 13px;
+    line-height: 1.6;
 }
 
 .member {
@@ -93,7 +107,7 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     font-size: 13px;
 }
 
@@ -103,11 +117,13 @@ h2 {
     font-weight: bold;
 }
 
-.member a:hover { text-decoration: underline; }
+.member a:hover {
+    text-decoration: underline;
+}
 
-input {
+input, select {
     width: 100%;
-    padding: 12px;
+    padding: 11px;
     background: #0d1710;
     border: 1px solid #405b43;
     border-radius: 8px;
@@ -125,7 +141,121 @@ button {
     cursor: pointer;
 }
 
-button:hover { background: #395b3d; }
+button:hover {
+    background: #395b3d;
+}
+
+button.active {
+    background: #526c42;
+    border-color: #c4d8a9;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.profile-card {
+    background: #1d2d21;
+    border: 1px solid #344b38;
+    border-radius: 9px;
+    padding: 13px;
+    cursor: pointer;
+}
+
+.profile-card:hover {
+    border-color: #a9c18c;
+    background: #24392a;
+}
+
+.profile-name {
+    color: #e1d59f;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.profile-rating {
+    color: #e3d59e;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.profile-detail {
+    color: #94a494;
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.selected-profile {
+    border: 1px solid #a9c18c;
+    background: #203c29;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.event {
+    padding: 13px;
+    background: #1d2d21;
+    border-radius: 8px;
+    margin-top: 9px;
+    border-left: 3px solid #718b5d;
+}
+
+.event a {
+    color: #e1d59f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.event a:hover {
+    text-decoration: underline;
+}
+
+.event-meta {
+    color: #94a494;
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.positive {
+    color: #a8d69b;
+    font-weight: bold;
+}
+
+.negative {
+    color: #e59a91;
+    font-weight: bold;
+}
+
+.neutral {
+    color: #aab4a6;
+}
+
+.chart-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #101a13;
+    border-radius: 9px;
+    padding: 10px;
+}
+
+canvas {
+    width: 100%;
+    height: 260px;
+    display: block;
+}
 
 .footer {
     text-align: center;
@@ -134,10 +264,28 @@ button:hover { background: #395b3d; }
     padding: 25px 5px;
 }
 
-@media(max-width:450px) {
-    .page { padding: 10px; }
-    .card { padding: 12px; }
-    .stat-value { font-size: 22px; }
+hr {
+    border: 0;
+    border-top: 1px solid #344b38;
+    margin: 15px 0;
+}
+
+@media (max-width: 550px) {
+    .page {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -149,9 +297,12 @@ button:hover { background: #395b3d; }
     <div class="logo">♟ HOPECHESS</div>
     <h1>Club Dashboard</h1>
     <div class="sub">Play • Improve • Compete • Connect</div>
-    <div class="status" id="status">● Connecting to Chess.com API...</div>
+    <div class="status" id="status">
+        ● Connecting to Chess.com API...
+    </div>
 </header>
 
+<!-- CLUB STATISTICS -->
 <div class="grid">
 
     <div class="card">
@@ -176,24 +327,40 @@ button:hover { background: #395b3d; }
 
 </div>
 
+<!-- CLUB INFORMATION -->
 <section class="card">
     <h2>♟ Club Information</h2>
+
     <div class="muted" id="clubName">Loading club...</div>
     <p class="muted" id="created"></p>
     <p class="muted" id="lastActivity"></p>
+
     <a href="https://www.chess.com/club/hopechess"
        style="color:#e1d59f"
-       target="_blank">Visit HOPECHESS on Chess.com ↗</a>
+       target="_blank"
+       rel="noopener">
+       Visit HOPECHESS on Chess.com ↗
+    </a>
 </section>
 
+<!-- MEMBER DIRECTORY -->
 <section class="card">
     <h2>♜ Member Directory</h2>
-    <input id="search" type="text"
-           placeholder="Search members..."
-           oninput="renderMembers()">
-    <div class="muted" id="memberCount">Loading members...</div>
+
+    <input
+        id="search"
+        type="text"
+        placeholder="Search members..."
+        oninput="renderMembers()">
+
+    <div class="muted" id="memberCount">
+        Loading members...
+    </div>
+
     <div id="members"></div>
 </section>
+
+<!-- PLAYER RANKINGS -->
 <section class="card">
     <h2>🏆 HOPECHESS Player Rankings</h2>
 
@@ -204,39 +371,196 @@ button:hover { background: #395b3d; }
         <option value="chess_daily">Daily</option>
     </select>
 
-    <div id="rankingStatus" class="muted">
+    <div class="muted" id="rankingStatus">
         Loading player ratings...
     </div>
 
     <div id="rankings"></div>
 </section>
+
+<!-- FEATURE 1: RATING HISTORY -->
 <section class="card">
-    <h2>🏆 Newest Members</h2>
+    <h2>📈 Rating History</h2>
+
+    <p class="muted">
+        View saved rating snapshots for HOPECHESS members.
+    </p>
+
+    <select id="historyPlayer" onchange="renderHistory()">
+        <option value="">Select a player</option>
+    </select>
+
+    <select id="historyMode" onchange="renderHistory()">
+        <option value="rapid">Rapid</option>
+        <option value="blitz">Blitz</option>
+        <option value="bullet">Bullet</option>
+    </select>
+
+    <div class="muted" id="historyStatus">
+        Loading rating history...
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="historyChart"></canvas>
+    </div>
+</section>
+
+<!-- FEATURE 2: RATING GAINS -->
+<section class="card">
+    <h2>🚀 Rating Gains Leaderboard</h2>
+
+    <p class="muted">
+        Compares each player's first saved rating with their latest
+        saved rating. This is not necessarily a seven-day change.
+    </p>
+
+    <select id="gainMode" onchange="renderGains()">
+        <option value="rapid">Rapid</option>
+        <option value="blitz">Blitz</option>
+        <option value="bullet">Bullet</option>
+    </select>
+
+    <div class="muted" id="gainStatus">
+        Loading rating gains...
+    </div>
+
+    <div id="gains"></div>
+</section>
+
+<!-- FEATURE 3: MEMBER PROFILE CARDS -->
+<section class="card">
+    <h2>👤 Member Profile Cards</h2>
+
+    <input
+        id="profileSearch"
+        placeholder="Find a player..."
+        oninput="renderProfiles()">
+
+    <div class="profile-grid" id="profiles"></div>
+
+    <div id="selectedProfile"></div>
+</section>
+
+<!-- FEATURE 4: ACTIVITY DASHBOARD -->
+<section class="card">
+    <h2>⚡ Activity Dashboard</h2>
+
+    <div class="grid">
+        <div>
+            <div class="stat-label">Weekly Active</div>
+            <div class="stat-value" id="activityWeekly">---</div>
+        </div>
+
+        <div>
+            <div class="stat-label">Monthly Active</div>
+            <div class="stat-value" id="activityMonthly">---</div>
+        </div>
+    </div>
+
+    <h3>Weekly Active Members</h3>
+    <div id="weeklyMembers" class="muted">Loading...</div>
+
+    <h3>Monthly Active Members</h3>
+    <div id="monthlyMembers" class="muted">Loading...</div>
+
+    <h3>Newest Members</h3>
     <div id="newest" class="muted">Loading...</div>
 </section>
 
+<!-- FEATURE 5: TOURNAMENT AND MATCH CENTER -->
 <section class="card">
-    <h2>⚡ Dashboard Controls</h2>
-    <button onclick="loadDashboard()">↻ Refresh Data</button>
-    <p class="muted" id="updated">Waiting for data...</p>
+    <h2>🏅 Tournament & Match Center</h2>
+
+    <p class="muted">
+        Matches come from the club's public Chess.com match list.
+        Tournament entries are collected from member tournament lists.
+    </p>
+
+    <h3>Registered Matches</h3>
+    <div id="registeredMatches" class="muted">Loading...</div>
+
+    <h3>Matches in Progress</h3>
+    <div id="activeMatches" class="muted">Loading...</div>
+
+    <h3>Finished Matches</h3>
+    <div id="finishedMatches" class="muted">Loading...</div>
+
+    <hr>
+
+    <h3>Member Tournaments</h3>
+    <div id="tournaments" class="muted">Loading...</div>
+
+    <p class="muted">
+        <a
+            href="https://www.chess.com/club/hopechess"
+            target="_blank"
+            rel="noopener"
+            style="color:#e1d59f">
+            Open HOPECHESS on Chess.com to find club events ↗
+        </a>
+    </p>
+</section>
+
+<!-- CONTROLS -->
+<section class="card">
+    <h2>⚙ Dashboard Controls</h2>
+
+    <button onclick="loadDashboard()">
+        ↻ Refresh Data
+    </button>
+
+    <p class="muted" id="updated">
+        Waiting for data...
+    </p>
+
+    <p class="muted" id="historyUpdated"></p>
 </section>
 
 <div class="footer">
     HOPECHESS · Independent community project
     <br><br>
     Uses the public Chess.com Published-Data API.
+    <br>
     Not affiliated with Chess.com.
 </div>
 
 </div>
 
 <script>
+/* =========================================
+   CONFIGURATION
+========================================= */
+
 const CLUB = "hopechess";
+
+const HISTORY_URL =
+    "https://raw.githubusercontent.com/chessyoutuber67-rgb/hopechess-leaderboard/main/rating_history.json";
+
 let allMembers = [];
+let weeklyMembersData = [];
+let monthlyMembersData = [];
+
 let playerStats = {};
+let ratingHistory = {};
+let playerTournaments = [];
+
+let clubMatches = {
+    registered: [],
+    in_progress: [],
+    finished: []
+};
+
+
+/* =========================================
+   BASIC HELPERS
+========================================= */
 
 function show(id, value) {
-    document.getElementById(id).textContent = value;
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
 }
 
 function formatDate(timestamp) {
@@ -245,19 +569,16 @@ function formatDate(timestamp) {
     return new Date(timestamp * 1000).toLocaleDateString();
 }
 
-function normalize(list) {
-    if (!Array.isArray(list)) return [];
+function formatDateTime(value) {
+    if (!value) return "Unknown";
 
-    return list.map(member => {
-        if (typeof member === "string") {
-            return { username: member, joined: 0 };
-        }
+    const date = new Date(value);
 
-        return {
-            username: member.username || "",
-            joined: Number(member.joined) || 0
-        };
-    }).filter(member => member.username);
+    if (isNaN(date.getTime())) {
+        return "Unknown";
+    }
+
+    return date.toLocaleString();
 }
 
 function escapeHTML(value) {
@@ -270,59 +591,114 @@ function escapeHTML(value) {
     })[char]);
 }
 
+function normalize(list) {
+    if (!Array.isArray(list)) return [];
+
+    return list.map(member => {
+        if (typeof member === "string") {
+            return {
+                username: member,
+                joined: 0
+            };
+        }
+
+        return {
+            username: member.username || "",
+            joined: Number(member.joined) || 0
+        };
+
+    }).filter(member => member.username);
+}
+
+function profileURL(username) {
+    return "https://www.chess.com/member/" +
+        encodeURIComponent(username);
+}
+
+async function getJSON(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(
+            "Request failed: " + response.status
+        );
+    }
+
+    return await response.json();
+}
+
+function delay(milliseconds) {
+    return new Promise(resolve =>
+        setTimeout(resolve, milliseconds)
+    );
+}
+
+function ratingFor(username, mode) {
+    const stats = playerStats[username];
+
+    if (!stats) return null;
+
+    return stats["chess_" + mode]?.last?.rating ?? null;
+}
+
+
+/* =========================================
+   MAIN DASHBOARD
+========================================= */
+
 async function loadDashboard() {
     show("status", "● Connecting to Chess.com API...");
     show("members", "Loading members...");
 
     try {
-        // Get club profile
-        const clubResponse = await fetch(
+        /* CLUB PROFILE */
+
+        const club = await getJSON(
             `https://api.chess.com/pub/club/${CLUB}`
         );
 
-        if (!clubResponse.ok) {
-            throw new Error("Club API error: " + clubResponse.status);
-        }
-
-        const club = await clubResponse.json();
-
         show("clubName", club.name || "HOPECHESS");
 
-        show("total",
+        show(
+            "total",
             Number(club.members_count || 0).toLocaleString()
         );
 
-        show("rating",
+        show(
+            "rating",
             club.average_daily_rating ?? "---"
         );
 
-        show("created",
+        show(
+            "created",
             "Created: " + formatDate(club.created)
         );
 
-        show("lastActivity",
+        show(
+            "lastActivity",
             "Last activity: " + formatDate(club.last_activity)
         );
 
-        // Get club members
-        const membersResponse = await fetch(
+
+        /* CLUB MEMBERS */
+
+        const data = await getJSON(
             `https://api.chess.com/pub/club/${CLUB}/members`
         );
 
-        if (!membersResponse.ok) {
-            throw new Error("Members API error: " + membersResponse.status);
-        }
+        weeklyMembersData = normalize(data.weekly);
+        monthlyMembersData = normalize(data.monthly);
 
-        const data = await membersResponse.json();
-
-        const weekly = normalize(data.weekly);
-        const monthly = normalize(data.monthly);
+        const weekly = weeklyMembersData;
+        const monthly = monthlyMembersData;
         const allTime = normalize(data.all_time);
 
         show("weekly", weekly.length.toLocaleString());
         show("monthly", monthly.length.toLocaleString());
 
-        // Combine lists and remove duplicate usernames
+        show("activityWeekly", weekly.length);
+        show("activityMonthly", monthly.length);
+
         const unique = new Map();
 
         [...weekly, ...monthly, ...allTime].forEach(member => {
@@ -343,25 +719,57 @@ async function loadDashboard() {
             a.username.localeCompare(b.username)
         );
 
-      renderMembers();
-renderNewest();
 
-await loadRankings();
+        /* PLAYER RATINGS */
+
+        await loadRankings();
+
+        /* RATING HISTORY */
+
+        await loadHistory();
+
+        /* EVENTS */
+
+        await loadClubMatches();
+        await loadTournaments();
+
+        /* RENDER EVERYTHING */
+
+        renderMembers();
+        renderNewest();
+        renderActivity();
+        renderProfiles();
+        renderRankings();
+        renderGains();
+        renderHistory();
+        renderMatches();
+        renderTournaments();
 
         show("status", "● Connected to Chess.com API");
-        show("updated",
+
+        show(
+            "updated",
             "Last fetched: " + new Date().toLocaleString()
         );
 
     } catch (error) {
         console.error(error);
 
-        show("status", "● API connection failed");
-        show("members", "Could not load members. Try refreshing.");
+        show("status", "● Some dashboard data could not load");
+
+        show(
+            "members",
+            "Could not load members. Try refreshing."
+        );
+
         show("memberCount", error.message);
-        show("newest", "Member data unavailable.");
     }
 }
+
+
+/* =========================================
+   MEMBER DIRECTORY
+========================================= */
 
 function renderMembers() {
     const query = document.getElementById("search")
@@ -371,7 +779,8 @@ function renderMembers() {
         member.username.toLowerCase().includes(query)
     );
 
-    show("memberCount",
+    show(
+        "memberCount",
         filtered.length + " members found"
     );
 
@@ -384,12 +793,16 @@ function renderMembers() {
 
     container.innerHTML = filtered.slice(0, 100).map(member => `
         <div class="member">
-            <a href="https://www.chess.com/member/${encodeURIComponent(member.username)}"
-               target="_blank">
+            <a href="${profileURL(member.username)}"
+               target="_blank"
+               rel="noopener">
                 ♟ ${escapeHTML(member.username)}
             </a>
+
             <span class="muted">
-                ${member.joined ? formatDate(member.joined) : "Member"}
+                ${member.joined
+                    ? formatDate(member.joined)
+                    : "Member"}
             </span>
         </div>
     `).join("");
@@ -399,6 +812,11 @@ function renderMembers() {
             '<p class="muted">Showing first 100 results. Search to find others.</p>';
     }
 }
+
+
+/* =========================================
+   NEWEST MEMBERS
+========================================= */
 
 function renderNewest() {
     const newest = [...allMembers]
@@ -415,56 +833,61 @@ function renderNewest() {
 
     container.innerHTML = newest.map(member => `
         <div class="member">
-            <a href="https://www.chess.com/member/${encodeURIComponent(member.username)}"
-               target="_blank">
+            <a href="${profileURL(member.username)}"
+               target="_blank"
+               rel="noopener">
                 ♟ ${escapeHTML(member.username)}
             </a>
-            <span class="muted">${formatDate(member.joined)}</span>
+
+            <span class="muted">
+                ${formatDate(member.joined)}
+            </span>
         </div>
     `).join("");
 }
+
+
+/* =========================================
+   PLAYER RANKINGS
+========================================= */
+
 async function loadRankings() {
     const container = document.getElementById("rankings");
 
     show("rankingStatus", "Fetching player ratings...");
+
     container.innerHTML = "";
 
     playerStats = {};
 
-    // Fetch sequentially to avoid excessive API requests
     for (const member of allMembers) {
         const username = member.username;
 
         try {
-            const response = await fetch(
+            const stats = await getJSON(
                 `https://api.chess.com/pub/player/${encodeURIComponent(username)}/stats`
             );
 
-            if (!response.ok) {
-                playerStats[username] = null;
-                continue;
-            }
-
-            playerStats[username] = await response.json();
+            playerStats[username] = stats;
 
         } catch (error) {
             console.error("Rating error:", username, error);
+
             playerStats[username] = null;
         }
 
-        // Small pause between requests
-        await new Promise(resolve => setTimeout(resolve, 300));
+        await delay(250);
     }
-
-    renderRankings();
 }
 
 function renderRankings() {
     const mode = document.getElementById("ratingMode").value;
+
     const container = document.getElementById("rankings");
 
     const rankings = allMembers.map(member => {
         const stats = playerStats[member.username];
+
         const category = stats && stats[mode];
 
         return {
@@ -480,10 +903,13 @@ function renderRankings() {
     rankings.sort((a, b) => {
         if (a.rating === null) return 1;
         if (b.rating === null) return -1;
+
         return b.rating - a.rating;
     });
 
-    const available = rankings.filter(p => p.rating !== null);
+    const available = rankings.filter(
+        player => player.rating !== null
+    );
 
     show(
         "rankingStatus",
@@ -499,13 +925,18 @@ function renderRankings() {
         <div class="member">
             <div>
                 <strong>${index + 1}.</strong>
-                <a href="https://www.chess.com/member/${encodeURIComponent(player.username)}"
-                   target="_blank">
+
+                <a href="${profileURL(player.username)}"
+                   target="_blank"
+                   rel="noopener">
                     ${escapeHTML(player.username)}
                 </a>
+
                 <small style="display:block;color:#94a494;margin-top:5px">
                     Best: ${player.best ?? "N/A"}
-                    · W ${player.wins} / L ${player.losses} / D ${player.draws}
+                    · W ${player.wins}
+                    / L ${player.losses}
+                    / D ${player.draws}
                 </small>
             </div>
 
@@ -515,11 +946,642 @@ function renderRankings() {
         </div>
     `).join("");
 }
-loadDashboard();
-</script>
 
+
+/* =========================================
+   FEATURE 1: RATING HISTORY
+========================================= */
+
+async function loadHistory() {
+    show("historyStatus", "Loading saved rating history...");
+
+    try {
+        ratingHistory = await getJSON(
+            HISTORY_URL + "?v=" + Date.now()
+        );
+
+        show(
+            "historyStatus",
+            "Rating history loaded successfully."
+        );
+
+        show(
+            "historyUpdated",
+            "History source: HOPECHESS leaderboard project"
+        );
+
+        const selector = document.getElementById("historyPlayer");
+
+        selector.innerHTML =
+            '<option value="">Select a player</option>';
+
+        const names = Object.keys(ratingHistory).sort();
+
+        names.forEach(username => {
+            const option = document.createElement("option");
+
+            option.value = username;
+            option.textContent = username;
+
+            selector.appendChild(option);
+        });
+
+        if (names.length > 0) {
+            selector.value = names[0];
+        }
+
+    } catch (error) {
+        console.error("History error:", error);
+
+        ratingHistory = {};
+
+        show(
+            "historyStatus",
+            "Could not load rating_history.json. Check the leaderboard repository."
+        );
+    }
+}
+
+function renderHistory() {
+    const username = document.getElementById("historyPlayer").value;
+
+    const mode = document.getElementById("historyMode").value;
+
+    const canvas = document.getElementById("historyChart");
+
+    const ctx = canvas.getContext("2d");
+
+    const snapshots = ratingHistory[username] || [];
+
+    const points = snapshots
+        .filter(item =>
+            typeof item[mode] === "number"
+        )
+        .sort((a, b) =>
+            new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
+    const width = canvas.clientWidth || 600;
+    const height = 260;
+
+    const scale = window.devicePixelRatio || 1;
+
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+
+    ctx.scale(scale, scale);
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (!username || points.length === 0) {
+        show(
+            "historyStatus",
+            "No saved rating history for this player and mode."
+        );
+
+        return;
+    }
+
+    const values = points.map(item => item[mode]);
+
+    const min = Math.min(...values) - 20;
+    const max = Math.max(...values) + 20;
+
+    const range = Math.max(max - min, 1);
+
+    const left = 45;
+    const right = width - 15;
+    const top = 20;
+    const bottom = height - 35;
+
+    /* GRID */
+
+    ctx.strokeStyle = "#344b38";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + (bottom - top) * i / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+
+        const value = Math.round(
+            max - range * i / 4
+        );
+
+        ctx.fillStyle = "#94a494";
+        ctx.font = "10px Arial";
+        ctx.fillText(value, 3, y + 4);
+    }
+
+    /* RATING LINE */
+
+    ctx.strokeStyle = "#c4d8a9";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    points.forEach((point, index) => {
+        const x = left +
+            (right - left) *
+            (points.length === 1 ? 0 : index / (points.length - 1));
+
+        const y = bottom -
+            ((point[mode] - min) / range) *
+            (bottom - top);
+
+        if (index === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    });
+
+    ctx.stroke();
+
+    /* POINTS */
+
+    points.forEach((point, index) => {
+        const x = left +
+            (right - left) *
+            (points.length === 1 ? 0 : index / (points.length - 1));
+
+        const y = bottom -
+            ((point[mode] - min) / range) *
+            (bottom - top);
+
+        ctx.fillStyle = "#e3d59e";
+
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    /* DATE LABELS */
+
+    ctx.fillStyle = "#94a494";
+    ctx.font = "10px Arial";
+
+    const firstDate = new Date(points[0].timestamp);
+    const lastDate = new Date(points[points.length - 1].timestamp);
+
+    ctx.fillText(
+        firstDate.toLocaleDateString(),
+        left,
+        height - 10
+    );
+
+    const lastLabel = lastDate.toLocaleDateString();
+
+    ctx.fillText(
+        lastLabel,
+        Math.max(left, right - ctx.measureText(lastLabel).width),
+        height - 10
+    );
+
+    show(
+        "historyStatus",
+        `${username} · ${points.length} saved snapshots · Latest: ${values[values.length - 1]}`
+    );
+}
+
+
+/* =========================================
+   FEATURE 2: RATING GAINS
+========================================= */
+
+function renderGains() {
+    const mode = document.getElementById("gainMode").value;
+
+    const container = document.getElementById("gains");
+
+    const results = [];
+
+    Object.keys(ratingHistory).forEach(username => {
+        const snapshots = (ratingHistory[username] || [])
+            .filter(item =>
+                typeof item[mode] === "number"
+            )
+            .sort((a, b) =>
+                new Date(a.timestamp) - new Date(b.timestamp)
+            );
+
+        if (snapshots.length < 2) return;
+
+        const first = snapshots[0];
+        const latest = snapshots[snapshots.length - 1];
+
+        results.push({
+            username,
+            firstRating: first[mode],
+            currentRating: latest[mode],
+            change: latest[mode] - first[mode],
+            firstDate: first.timestamp,
+            latestDate: latest.timestamp
+        });
+    });
+
+    results.sort((a, b) => b.change - a.change);
+
+    show(
+        "gainStatus",
+        `${results.length} players with at least two saved ratings`
+    );
+
+    if (!results.length) {
+        container.textContent =
+            "Not enough saved rating history yet.";
+        return;
+    }
+
+    container.innerHTML = results.map((player, index) => {
+        const changeClass =
+            player.change > 0 ? "positive" :
+            player.change < 0 ? "negative" :
+            "neutral";
+
+        const sign = player.change > 0 ? "+" : "";
+
+        return `
+            <div class="member">
+                <div>
+                    <strong>${index + 1}.</strong>
+
+                    <a href="${profileURL(player.username)}"
+                       target="_blank"
+                       rel="noopener">
+                        ${escapeHTML(player.username)}
+                    </a>
+
+                    <small style="display:block;color:#94a494;margin-top:5px">
+                        ${player.firstRating} → ${player.currentRating}
+                    </small>
+                </div>
+
+                <strong class="${changeClass}">
+                    ${sign}${player.change}
+                </strong>
+            </div>
+        `;
+    }).join("");
+}
+
+
+/* =========================================
+   FEATURE 3: PROFILE CARDS
+========================================= */
+
+function renderProfiles() {
+    const query = document.getElementById("profileSearch")
+        .value.toLowerCase();
+
+    const container = document.getElementById("profiles");
+
+    const filtered = allMembers.filter(member =>
+        member.username.toLowerCase().includes(query)
+    );
+
+    if (!filtered.length) {
+        container.textContent = "No players found.";
+        return;
+    }
+
+    container.innerHTML = filtered.map(member => {
+        const stats = playerStats[member.username] || {};
+
+        const rapid = stats.chess_rapid?.last?.rating ?? "N/A";
+        const blitz = stats.chess_blitz?.last?.rating ?? "N/A";
+        const bullet = stats.chess_bullet?.last?.rating ?? "N/A";
+
+        return `
+            <div class="profile-card"
+                 onclick="selectProfile('${escapeHTML(member.username)}')">
+
+                <div class="profile-name">
+                    ♟ ${escapeHTML(member.username)}
+                </div>
+
+                <div class="profile-rating">
+                    ${rapid}
+                </div>
+
+                <div class="profile-detail">
+                    Rapid rating
+                    <br>
+                    Blitz: ${blitz}
+                    <br>
+                    Bullet: ${bullet}
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+function selectProfile(username) {
+    const stats = playerStats[username] || {};
+
+    const modes = [
+        ["Rapid", "chess_rapid"],
+        ["Blitz", "chess_blitz"],
+        ["Bullet", "chess_bullet"],
+        ["Daily", "chess_daily"]
+    ];
+
+    let html = `
+        <div class="selected-profile">
+            <h2>♟ ${escapeHTML(username)}</h2>
+
+            <a href="${profileURL(username)}"
+               target="_blank"
+               rel="noopener"
+               style="color:#e1d59f">
+                Open Chess.com profile ↗
+            </a>
+
+            <hr>
+    `;
+
+    modes.forEach(([label, key]) => {
+        const category = stats[key] || {};
+
+        const rating = category.last?.rating ?? "N/A";
+        const best = category.best?.rating ?? "N/A";
+
+        const wins = category.record?.win ?? 0;
+        const losses = category.record?.loss ?? 0;
+        const draws = category.record?.draw ?? 0;
+
+        html += `
+            <div class="member">
+                <div>
+                    <strong>${label}</strong>
+
+                    <div class="muted">
+                        Best: ${best}
+                        · W ${wins}
+                        / L ${losses}
+                        / D ${draws}
+                    </div>
+                </div>
+
+                <strong style="color:#e3d59e">
+                    ${rating}
+                </strong>
+            </div>
+        `;
+    });
+
+    html += `</div>`;
+
+    document.getElementById("selectedProfile").innerHTML = html;
+}
+
+
+/* =========================================
+   FEATURE 4: ACTIVITY DASHBOARD
+========================================= */
+
+function renderActivity() {
+    const weeklyContainer =
+        document.getElementById("weeklyMembers");
+
+    const monthlyContainer =
+        document.getElementById("monthlyMembers");
+
+    function makeList(list) {
+        if (!list.length) {
+            return "No members listed.";
+        }
+
+        return list.map(member => `
+            <div class="member">
+                <a href="${profileURL(member.username)}"
+                   target="_blank"
+                   rel="noopener">
+                    ♟ ${escapeHTML(member.username)}
+                </a>
+
+                <span class="muted">
+                    ${member.joined
+                        ? formatDate(member.joined)
+                        : "Active"}
+                </span>
+            </div>
+        `).join("");
+    }
+
+    weeklyContainer.innerHTML =
+        makeList(weeklyMembersData);
+
+    monthlyContainer.innerHTML =
+        makeList(monthlyMembersData);
+}
+
+
+/* =========================================
+   FEATURE 5A: CLUB MATCHES
+========================================= */
+
+async function loadClubMatches() {
+    try {
+        clubMatches = await getJSON(
+            `https://api.chess.com/pub/club/${CLUB}/matches`
+        );
+
+    } catch (error) {
+        console.error("Club matches error:", error);
+
+        clubMatches = {
+            registered: [],
+            in_progress: [],
+            finished: []
+        };
+    }
+}
+
+function renderMatchList(list, containerId, emptyMessage) {
+    const container = document.getElementById(containerId);
+
+    if (!Array.isArray(list) || list.length === 0) {
+        container.textContent = emptyMessage;
+        return;
+    }
+
+    container.innerHTML = list.map(match => {
+        const matchURL = match["@id"] || match.url;
+
+        const opponent = match.opponent
+            ? match.opponent.split("/").pop()
+            : "Opponent not listed";
+
+        return `
+            <div class="event">
+                <a href="${escapeHTML(match.url || matchURL || "https://www.chess.com/club/hopechess")}"
+                   target="_blank"
+                   rel="noopener">
+                    ${escapeHTML(match.name || "HOPECHESS Match")}
+                </a>
+
+                <div class="event-meta">
+                    Opponent: ${escapeHTML(opponent)}
+                    <br>
+                    Time control: ${escapeHTML(match.time_class || "Not listed")}
+                    <br>
+                    ${match.start_time
+                        ? "Start: " + formatDate(match.start_time)
+                        : "Start time not listed"}
+                    ${match.result
+                        ? "<br>Result: " + escapeHTML(match.result)
+                        : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderMatches() {
+    renderMatchList(
+        clubMatches.registered,
+        "registeredMatches",
+        "No registered matches found."
+    );
+
+    renderMatchList(
+        clubMatches.in_progress,
+        "activeMatches",
+        "No matches currently in progress."
+    );
+
+    renderMatchList(
+        clubMatches.finished,
+        "finishedMatches",
+        "No finished matches found."
+    );
+}
+
+
+/* =========================================
+   FEATURE 5B: MEMBER TOURNAMENTS
+========================================= */
+
+async function loadTournaments() {
+    playerTournaments = [];
+
+    for (const member of allMembers) {
+        try {
+            const data = await getJSON(
+                `https://api.chess.com/pub/player/${encodeURIComponent(member.username)}/tournaments`
+            );
+
+            for (const status of [
+                "in_progress",
+                "registered",
+                "finished"
+            ]) {
+                const tournaments = data[status] || [];
+
+                tournaments.forEach(tournament => {
+                    playerTournaments.push({
+                        ...tournament,
+                        username: member.username,
+                        status
+                    });
+                });
+            }
+
+        } catch (error) {
+            console.error(
+                "Tournament error:",
+                member.username,
+                error
+            );
+        }
+
+        await delay(250);
+    }
+}
+
+function renderTournaments() {
+    const container = document.getElementById("tournaments");
+
+    if (!playerTournaments.length) {
+        container.textContent =
+            "No tournament entries were returned by the member APIs.";
+        return;
+    }
+
+    const unique = new Map();
+
+    playerTournaments.forEach(tournament => {
+        const key =
+            (tournament.url || tournament["@id"] || "") +
+            "|" +
+            tournament.username;
+
+        if (!unique.has(key)) {
+            unique.set(key, tournament);
+        }
+    });
+
+    const list = [...unique.values()];
+
+    container.innerHTML = list.map(tournament => {
+        const link =
+            tournament["@id"] ||
+            tournament.url ||
+            "https://www.chess.com/club/hopechess";
+
+        return `
+            <div class="event">
+                <a href="${escapeHTML(link)}"
+                   target="_blank"
+                   rel="noopener">
+                    ${escapeHTML(tournament.name || "Chess.com Tournament")}
+                </a>
+
+                <div class="event-meta">
+                    Player: ${escapeHTML(tournament.username)}
+                    <br>
+                    Status: ${escapeHTML(tournament.status)}
+                    ${tournament.placement
+                        ? "<br>Placement: " + tournament.placement
+                        : ""}
+                    ${tournament.wins !== undefined
+                        ? "<br>W " + tournament.wins +
+                          " / L " + (tournament.losses || 0) +
+                          " / D " + (tournament.draws || 0)
+                        : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+
+/* =========================================
+   WINDOW RESIZE
+========================================= */
+
+window.addEventListener("resize", () => {
+    if (ratingHistory) {
+        renderHistory();
+    }
+});
+
+
+/* =========================================
+   START
+========================================= */
+
+loadDashboard();
+
+</script>
 </body>
 </html>
+
 
 
 </div>
