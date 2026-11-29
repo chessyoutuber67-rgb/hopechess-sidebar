@@ -1,285 +1,418 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOPECHESS Dashboard</title>
+<title>HOPECHESS | Club Dashboard</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    background: #0c120e;
-    color: #e8ebdf;
+    background: #0b120e;
+    color: #e9eddf;
     font-family: Arial, sans-serif;
 }
 
 .page {
     max-width: 850px;
     margin: auto;
-    padding: 15px;
+    padding: 16px;
 }
 
-.top {
-    padding: 22px;
-    background: linear-gradient(135deg, #1b3021, #111b14);
-    border: 1px solid #405a40;
-    border-radius: 15px;
+header {
+    padding: 24px;
+    background: linear-gradient(135deg,#203c29,#111b14);
+    border: 1px solid #456448;
+    border-radius: 14px;
 }
 
 .logo {
-    color: #c9d9a8;
+    color: #c4d8a9;
     font-size: 12px;
     letter-spacing: 3px;
     font-weight: bold;
 }
 
-h1 {
-    font-size: 30px;
-    margin: 12px 0 5px;
-}
+h1 { margin: 12px 0 5px; }
 
-.description {
-    color: #a9b7a6;
-    font-size: 14px;
-}
+.sub { color: #9cab9b; font-size: 13px; }
 
 .status {
-    display: inline-block;
-    margin-top: 13px;
-    background: #263d2a;
-    border: 1px solid #4b704b;
-    border-radius: 20px;
-    padding: 6px 10px;
-    color: #c4e0bc;
+    margin-top: 15px;
     font-size: 12px;
+    color: #b9d9ad;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
     margin: 15px 0;
 }
 
 .card {
-    background: #151f18;
-    border: 1px solid #304333;
-    border-radius: 12px;
+    background: #16221a;
+    border: 1px solid #344b38;
+    border-radius: 11px;
     padding: 16px;
+    margin-top: 12px;
 }
 
-.label {
+.stat-label {
+    color: #94a793;
     font-size: 11px;
-    color: #91a391;
-    letter-spacing: 1px;
     text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.value {
-    margin-top: 8px;
-    font-size: 24px;
+.stat-value {
+    color: #e3d59e;
+    font-size: 27px;
     font-weight: bold;
-    color: #e1d39a;
+    margin-top: 9px;
 }
 
-.section {
-    margin-top: 15px;
-}
-
-.section-title {
+h2 {
     font-size: 17px;
-    font-weight: bold;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
-.item {
-    background: #1b2920;
+.muted {
+    color: #94a494;
+    font-size: 13px;
+}
+
+.member {
     padding: 12px;
+    background: #1d2d21;
     border-radius: 8px;
     margin-top: 8px;
-    color: #d5ddcf;
-    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
 }
 
-.item small {
-    display: block;
-    margin-top: 5px;
-    color: #91a391;
-}
-
-.button {
-    display: block;
-    text-align: center;
+.member a {
+    color: #e1d59f;
     text-decoration: none;
-    color: #e6ebdf;
-    background: #24382a;
-    border: 1px solid #405a40;
-    padding: 12px;
-    border-radius: 9px;
-    margin-top: 9px;
     font-weight: bold;
-    font-size: 14px;
 }
 
-.button:hover {
-    background: #344d37;
+.member a:hover { text-decoration: underline; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #0d1710;
+    border: 1px solid #405b43;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    margin-bottom: 10px;
 }
 
-.gold {
-    color: #e1d39a;
+button {
+    padding: 10px 14px;
+    background: #29432e;
+    color: #e9eddf;
+    border: 1px solid #4c704e;
+    border-radius: 7px;
+    cursor: pointer;
 }
+
+button:hover { background: #395b3d; }
 
 .footer {
     text-align: center;
-    color: #708172;
+    color: #728273;
     font-size: 11px;
-    margin-top: 25px;
-    padding-bottom: 10px;
+    padding: 25px 5px;
 }
 
-@media (max-width: 450px) {
-    .page {
-        padding: 10px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
-
-    .grid {
-        gap: 8px;
-    }
-
-    .card {
-        padding: 13px;
-    }
-
-    .value {
-        font-size: 21px;
-    }
+@media(max-width:450px) {
+    .page { padding: 10px; }
+    .card { padding: 12px; }
+    .stat-value { font-size: 22px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="page">
 
-    <!-- HEADER -->
-    <header class="top">
-        <div class="logo">♟ HOPECHESS</div>
+<header>
+    <div class="logo">♟ HOPECHESS</div>
+    <h1>Club Dashboard</h1>
+    <div class="sub">Play • Improve • Compete • Connect</div>
+    <div class="status" id="status">● Connecting to Chess.com API...</div>
+</header>
 
-        <h1>Club Dashboard</h1>
+<div class="grid">
 
-        <div class="description">
-            Play • Improve • Compete • Connect
-        </div>
-
-        <div class="status">
-            ♟ Chess community dashboard
-        </div>
-    </header>
-
-    <!-- STATS -->
-    <div class="grid">
-
-        <div class="card">
-            <div class="label">Club Members</div>
-            <div class="value">♟ HOPE</div>
-        </div>
-
-        <div class="card">
-            <div class="label">Leaderboard</div>
-            <div class="value">Rankings</div>
-        </div>
-
-        <div class="card">
-            <div class="label">Community</div>
-            <div class="value">Together</div>
-        </div>
-
-        <div class="card">
-            <div class="label">Club Status</div>
-            <div class="value gold">Active</div>
-        </div>
-
+    <div class="card">
+        <div class="stat-label">Total Members</div>
+        <div class="stat-value" id="total">---</div>
     </div>
 
-    <!-- ABOUT -->
-    <section class="card section">
-        <h2 class="section-title">♞ About HOPECHESS</h2>
-
-        <div class="item">
-            A chess community where players can compete,
-            improve, and enjoy chess together.
-        </div>
-    </section>
-
-    <!-- LEADERBOARD -->
-    <section class="card section">
-        <h2 class="section-title">🏆 Leaderboard</h2>
-
-        <div class="item">
-            <strong>HOPECHESS Rankings</strong>
-            <small>Rapid • Blitz • Bullet • Daily</small>
-        </div>
-
-        <a class="button"
-           href="https://github.com/chessyoutuber67-rgb/hopechess-leaderboard"
-           target="_blank">
-           View HOPECHESS Leaderboard ↗
-        </a>
-    </section>
-
-    <!-- QUICK LINKS -->
-    <section class="card section">
-        <h2 class="section-title">⚡ Quick Links</h2>
-
-        <a class="button"
-           href="https://www.chess.com/club/hopechess"
-           target="_blank">
-           ♟ Visit HOPECHESS Club
-        </a>
-
-        <a class="button"
-           href="https://www.chess.com"
-           target="_blank">
-           ♞ Play Chess
-        </a>
-
-        <a class="button"
-           href="https://www.chess.com/leaderboard"
-           target="_blank">
-           ♜ Chess.com Leaderboards
-        </a>
-    </section>
-
-    <!-- COMMUNITY -->
-    <section class="card section">
-        <h2 class="section-title">♟ Community</h2>
-
-        <div class="item">
-            <strong>Welcome to HOPECHESS!</strong>
-            <small>
-                Stay active, play games, and keep improving.
-            </small>
-        </div>
-
-        <div class="item">
-            <strong>Our goal</strong>
-            <small>
-                Make chess fun, competitive, and welcoming.
-            </small>
-        </div>
-    </section>
-
-    <div class="footer">
-        HOPECHESS · Chess Community
+    <div class="card">
+        <div class="stat-label">Weekly Active</div>
+        <div class="stat-value" id="weekly">---</div>
     </div>
+
+    <div class="card">
+        <div class="stat-label">Monthly Active</div>
+        <div class="stat-value" id="monthly">---</div>
+    </div>
+
+    <div class="card">
+        <div class="stat-label">Average Daily Rating</div>
+        <div class="stat-value" id="rating">---</div>
+    </div>
+
+</div>
+
+<section class="card">
+    <h2>♟ Club Information</h2>
+    <div class="muted" id="clubName">Loading club...</div>
+    <p class="muted" id="created"></p>
+    <p class="muted" id="lastActivity"></p>
+    <a href="https://www.chess.com/club/hopechess"
+       style="color:#e1d59f"
+       target="_blank">Visit HOPECHESS on Chess.com ↗</a>
+</section>
+
+<section class="card">
+    <h2>♜ Member Directory</h2>
+    <input id="search" type="text"
+           placeholder="Search members..."
+           oninput="renderMembers()">
+    <div class="muted" id="memberCount">Loading members...</div>
+    <div id="members"></div>
+</section>
+
+<section class="card">
+    <h2>🏆 Newest Members</h2>
+    <div id="newest" class="muted">Loading...</div>
+</section>
+
+<section class="card">
+    <h2>⚡ Dashboard Controls</h2>
+    <button onclick="loadDashboard()">↻ Refresh Data</button>
+    <p class="muted" id="updated">Waiting for data...</p>
+</section>
+
+<div class="footer">
+    HOPECHESS · Independent community project
+    <br><br>
+    Uses the public Chess.com Published-Data API.
+    Not affiliated with Chess.com.
+</div>
+
+</div>
+
+<script>
+const CLUB = "hopechess";
+
+let allMembers = [];
+
+function show(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+function formatDate(timestamp) {
+    if (!timestamp) return "Unknown";
+
+    return new Date(timestamp * 1000).toLocaleDateString();
+}
+
+function normalize(list) {
+    if (!Array.isArray(list)) return [];
+
+    return list.map(member => {
+        if (typeof member === "string") {
+            return { username: member, joined: 0 };
+        }
+
+        return {
+            username: member.username || "",
+            joined: Number(member.joined) || 0
+        };
+    }).filter(member => member.username);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function loadDashboard() {
+    show("status", "● Connecting to Chess.com API...");
+    show("members", "Loading members...");
+
+    try {
+        // Get club profile
+        const clubResponse = await fetch(
+            `https://api.chess.com/pub/club/${CLUB}`
+        );
+
+        if (!clubResponse.ok) {
+            throw new Error("Club API error: " + clubResponse.status);
+        }
+
+        const club = await clubResponse.json();
+
+        show("clubName", club.name || "HOPECHESS");
+
+        show("total",
+            Number(club.members_count || 0).toLocaleString()
+        );
+
+        show("rating",
+            club.average_daily_rating ?? "---"
+        );
+
+        show("created",
+            "Created: " + formatDate(club.created)
+        );
+
+        show("lastActivity",
+            "Last activity: " + formatDate(club.last_activity)
+        );
+
+        // Get club members
+        const membersResponse = await fetch(
+            `https://api.chess.com/pub/club/${CLUB}/members`
+        );
+
+        if (!membersResponse.ok) {
+            throw new Error("Members API error: " + membersResponse.status);
+        }
+
+        const data = await membersResponse.json();
+
+        const weekly = normalize(data.weekly);
+        const monthly = normalize(data.monthly);
+        const allTime = normalize(data.all_time);
+
+        show("weekly", weekly.length.toLocaleString());
+        show("monthly", monthly.length.toLocaleString());
+
+        // Combine lists and remove duplicate usernames
+        const unique = new Map();
+
+        [...weekly, ...monthly, ...allTime].forEach(member => {
+            const key = member.username.toLowerCase();
+
+            if (!unique.has(key)) {
+                unique.set(key, member);
+            } else if (
+                member.joined > unique.get(key).joined
+            ) {
+                unique.set(key, member);
+            }
+        });
+
+        allMembers = [...unique.values()];
+
+        allMembers.sort((a, b) =>
+            a.username.localeCompare(b.username)
+        );
+
+        renderMembers();
+        renderNewest();
+
+        show("status", "● Connected to Chess.com API");
+        show("updated",
+            "Last fetched: " + new Date().toLocaleString()
+        );
+
+    } catch (error) {
+        console.error(error);
+
+        show("status", "● API connection failed");
+        show("members", "Could not load members. Try refreshing.");
+        show("memberCount", error.message);
+        show("newest", "Member data unavailable.");
+    }
+}
+
+function renderMembers() {
+    const query = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = allMembers.filter(member =>
+        member.username.toLowerCase().includes(query)
+    );
+
+    show("memberCount",
+        filtered.length + " members found"
+    );
+
+    const container = document.getElementById("members");
+
+    if (!filtered.length) {
+        container.textContent = "No members found.";
+        return;
+    }
+
+    container.innerHTML = filtered.slice(0, 100).map(member => `
+        <div class="member">
+            <a href="https://www.chess.com/member/${encodeURIComponent(member.username)}"
+               target="_blank">
+                ♟ ${escapeHTML(member.username)}
+            </a>
+            <span class="muted">
+                ${member.joined ? formatDate(member.joined) : "Member"}
+            </span>
+        </div>
+    `).join("");
+
+    if (filtered.length > 100) {
+        container.innerHTML +=
+            '<p class="muted">Showing first 100 results. Search to find others.</p>';
+    }
+}
+
+function renderNewest() {
+    const newest = [...allMembers]
+        .filter(member => member.joined > 0)
+        .sort((a, b) => b.joined - a.joined)
+        .slice(0, 10);
+
+    const container = document.getElementById("newest");
+
+    if (!newest.length) {
+        container.textContent = "No join dates available.";
+        return;
+    }
+
+    container.innerHTML = newest.map(member => `
+        <div class="member">
+            <a href="https://www.chess.com/member/${encodeURIComponent(member.username)}"
+               target="_blank">
+                ♟ ${escapeHTML(member.username)}
+            </a>
+            <span class="muted">${formatDate(member.joined)}</span>
+        </div>
+    `).join("");
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>
+
 
 </div>
 
