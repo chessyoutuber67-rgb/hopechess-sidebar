@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOPECHESS | Club Dashboard</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101713;
+    color: #e8eadf;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    background: #18251d;
+    border: 1px solid #34483a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.logo {
+    font-size: 13px;
+    color: #a4bd9b;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin: 10px 0;
+    color: #f1f0df;
+}
+
+.subtitle {
+    color: #9aa99b;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.card {
+    background: #18221c;
+    border: 1px solid #34483a;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.stat-label {
+    color: #a6b4a5;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e5d49a;
+    margin-top: 8px;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 0 0 14px;
+    color: #e7e5d6;
+}
+
+.activity {
+    color: #b6c0b5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.link-button {
+    display: block;
+    text-decoration: none;
+    color: #e8eadf;
+    background: #24372a;
+    border: 1px solid #425c45;
+    border-radius: 9px;
+    padding: 13px;
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.link-button:hover {
+    background: #344d37;
+}
+
+.footer {
+    text-align: center;
+    color: #718274;
+    font-size: 12px;
+    padding: 20px 5px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">♟ HOPECHESS</div>
+        <h1>Club Dashboard</h1>
+        <div class="subtitle">
+            A community built around chess.
+        </div>
+    </header>
+
+    <div class="stats">
+
+        <div class="card">
+            <div class="stat-label">Club Members</div>
+            <div class="stat-number">---</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Club Activity</div>
+            <div class="stat-number">---</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Leaderboard</div>
+            <div class="stat-number">HOPE</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">Status</div>
+            <div class="stat-number">♟</div>
+        </div>
+
+    </div>
+
+    <section class="card">
+        <h2 class="section-title">♟ Welcome to HOPECHESS</h2>
+
+        <div class="activity">
+            Welcome to the HOPECHESS dashboard.
+            <br><br>
+            This page will eventually display club statistics,
+            player rankings, activity, member information
+            and more.
+        </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+        <h2 class="section-title">Quick Links</h2>
+
+        <a class="link-button"
+           href="https://www.chess.com/club/hopechess"
+           target="_blank">
+           ♟ HOPECHESS Club
+        </a>
+
+        <a class="link-button"
+           href="https://www.chess.com"
+           target="_blank">
+           ♞ Play Chess
+        </a>
+    </section>
+
+    <div class="footer">
+        HOPECHESS Dashboard · Made for chess players
+    </div>
+
+</div>
+
+</body>
+</html>
